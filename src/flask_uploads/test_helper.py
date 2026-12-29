@@ -5,10 +5,10 @@ This means:
     - it has to be importable
     - it can't be moved in the tests directory
 """
-from typing import Any
 from typing import BinaryIO
 
 from werkzeug.datastructures import FileStorage
+from werkzeug.datastructures import Headers
 
 
 class TestingFileStorage(FileStorage):
@@ -26,8 +26,9 @@ class TestingFileStorage(FileStorage):
     :param content_type: The content type it was uploaded as. The default is
                          ``application/octet-stream``.
     :param content_length: How long it is. The default is -1.
-    :param headers: Multipart headers as a `werkzeug.Headers`. The default is
-                    `None`.
+    :param headers: Multipart headers as a
+                    `werkzeug.datastructures.Headers` instance.
+                    The default is `None`.
     """
     def __init__(
         self,
@@ -36,7 +37,7 @@ class TestingFileStorage(FileStorage):
         name: str | None = None,
         content_type: str = 'application/octet-stream',
         content_length: int = -1,
-        headers: Any | None = None
+        headers: Headers | None = None
     ) -> None:
         super().__init__(
             stream,
@@ -44,7 +45,7 @@ class TestingFileStorage(FileStorage):
             name=name,
             content_type=content_type,
             content_length=content_length,
-            headers=None
+            headers=headers
         )
         self.saved = None  # type: str | None
 

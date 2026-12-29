@@ -28,6 +28,7 @@ from flask_uploads import config_for_set
 from flask_uploads import configure_uploads
 from flask_uploads import extension
 from flask_uploads import lowercase_ext
+from werkzeug.datastructures import Headers
 
 
 class TestMiscellaneous:
@@ -38,6 +39,12 @@ class TestMiscellaneous:
         assert tfs.saved is None
         tfs.save('foo_bar.txt')
         assert tfs.saved == 'foo_bar.txt'
+
+    def test_tfs_headers(self) -> None:
+        headers = Headers([('X-Example', 'one'), ('X-Example', 'two')])
+        tfs = TestingFileStorage(headers=headers)
+
+        assert tfs.headers.getlist('X-Example') == ['one', 'two']
 
     def test_extension(self) -> None:
         assert extension('foo.txt') == 'txt'
